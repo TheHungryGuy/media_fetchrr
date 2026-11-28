@@ -242,20 +242,21 @@ services:
     networks:
       - fetchrr_net
   #===========================================================#
-  seerr:
-    container_name: seerr
-    image: ghcr.io/seerr-team/seerr:latest
-    init: true
-    restart: unless-stopped
-    ports:
-      - 5055:5055
-    environment:
-      - TZ=${TZ}
-      - LOG_LEVEL=info
-    volumes:
-      - /volume2/docker/seerr/config:/app/config
-    networks:
-      - fetchrr_net
+  # Unimplented 
+  # seerr:
+  #   container_name: seerr
+  #   image: ghcr.io/seerr-team/seerr:latest
+  #   init: true
+  #   restart: unless-stopped
+  #   ports:
+  #     - 5055:5055
+  #   environment:
+  #     - TZ=${TZ}
+  #     - LOG_LEVEL=info
+  #   volumes:
+  #     - /volume2/docker/seerr/config:/app/config
+  #   networks:
+  #     - fetchrr_net
   #===========================================================#
   doplarr:
     container_name: doplarr
@@ -312,8 +313,8 @@ services:
       - BAZARR_API_KEY=${bazarr_api_key}
       - BAZARR_TV_URL=http://bazarr-tv:6767
       - BAZARR_TV_API_KEY=${bazarr_tv_api_key}
-      - SEERR_URL=http://seerr:5055
-      - SEERR_API_KEY=${seerr_api_key}
+      # - SEERR_URL=http://seerr:5055
+      # - SEERR_API_KEY=${seerr_api_key}
       # Plex on the NAS itself (172.19.0.1 = fetchrr_net gateway = the host; LAN IP isn't reachable from here)
       - PLEX_URL=http://172.19.0.1:32400
       - PLEX_TOKEN=${plex_token}
