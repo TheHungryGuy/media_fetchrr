@@ -323,6 +323,10 @@ services:
       - ANTHROPIC_API_KEY=${claude_key}
       - DISCORD_BOT_TOKEN=${discord_bot_token}
       - OPS_AUDIT_WEBHOOK_URL=${ops_audit_webhook}
+      # reports 
+      - ARROPS_REPORT_URL=http://10.0.10.100:8095
+    ports:
+      - "8095:8095"
     volumes:
       - /volume2/docker/arr-ops/home:/home/ops          # Claude Code install, login, memory
       - /volume2/docker/arr-ops/workspace:/workspace    # scripts, crontab, state, logs, CLAUDE.md
