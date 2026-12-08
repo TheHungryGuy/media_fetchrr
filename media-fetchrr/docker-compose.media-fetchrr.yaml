@@ -324,7 +324,10 @@ services:
       - DISCORD_BOT_TOKEN=${discord_bot_token}
       - OPS_AUDIT_WEBHOOK_URL=${ops_audit_webhook}
       # reports 
-      - ARROPS_REPORT_URL=http://10.0.10.100:8095
+      - ARROPS_REPORT_URL=https://reports.benchbuddies.llc
+      - ARROPS_REPORT_HOSTS=10.0.10.100,nas.benchbuddies.llc
+      - ARROPS_DASH_USER=${arrops_dash_user}
+      - ARROPS_DASH_PASSWORD=${arrops_dash_password}
     ports:
       - "8095:8095"
     volumes:
